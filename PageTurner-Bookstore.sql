@@ -74,7 +74,50 @@ HAVING Count > 3;
 -- Q14. For each order status (Completed, Shipped, etc.), count how many orders have it.
 SELECT O.status, COUNT(O.status) AS StatusCount
 FROM orders O
-GROUP by O.status
+GROUP by O.status;
+
+-- Tier 3 — Combining Tables with JOINs
+-- Q15. List each book title alongside its author's full name (first and last name).
+SELECT B.title, CONCAT(A.first_name ,' ', A.last_name) AS `Full name`
+FROM books B
+INNER JOIN authors A ON B.author_id = A.author_id;
+
+-- Q16. List each book title alongside its genre name
+SELECT B.title, G.name
+FROM books B
+INNER JOIN genres G ON B.genre_id = G.genre_id;
+
+-- Q17. Show every order's order id, order date, and the customer's full name.
+SELECT O.order_id, O.order_date, CONCAT(C.first_name ,' ', C.last_name) AS `Full name`
+FROM orders O
+INNER JOIN customers C ON O.customer_id = C.customer_id;
+
+-- Q18. Show each order item's book title, quantity, and unit price.
+SELECT B.title, OD.quantity, OD.unit_price
+FROM order_items OD
+INNER JOIN books B ON OD.book_id = B.book_id;
+
+-- Q19. List every author and how many books they have written. Authors with no books should
+-- still appear, showing a count of 0.
+SELECT CONCAT(A.first_name ,' ', A.last_name) AS FullName, COUNT(B.title) AS BookCount
+FROM authors A
+LEFT JOIN books B ON A.author_id = B.author_id
+GROUP by FullName;
+
+-- Q20. List every customer's full name and how many orders they have placed. Customers who
+-- have never ordered should still appear, showing 0.
+SELECT CONCAT(C.first_name ,' ', C.last_name) AS FullName , COUNT(O.order_id) AS OrderCount
+FROM customers C
+LEFT JOIN orders O ON C.customer_id = O.customer_id
+GROUP by FullName;
+
+-- Q21. For each book that has at least one review, show its title and its average rating
+-- (rounded to 1 decimal place).
+SELECT B.title, ROUND(AVG(R.rating),1) AS Average
+FROM reviews R
+INNER JOIN books B ON R.book_id = B.book_id
+GROUP by B.title
+
 
 
 
