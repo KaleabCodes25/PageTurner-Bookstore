@@ -37,4 +37,45 @@ SELECT *
 FROM books B
 WHERE B.stock_quantity = 0;
 
+-- Tier 2 — Summarizing Data
+-- Q8. How many books does the store carry in total?
+SELECT COUNT(*)
+FROM books ;
+
+-- Q9. What is the average price of a book? (Round it to 2 decimal places.)
+SELECT ROUND(AVG(B.price), 2) AS Average
+FROM books B;
+
+-- Q10. What are the highest and lowest book prices in the store?
+SELECT MAX(B.price),MIN(B.price)
+FROM books B;
+
+-- Q11. How many books belong to each genre? Show the genre_id and the count. (Stretch
+-- the moment you're comfortable: show the genre name instead of its id — that needs a
+-- join, which is Tier 3.)
+SELECT G.name , COUNT(G.name) AS BookCount
+FROM books B
+INNER JOIN genres G ON B.genre_id = G.genre_id
+GROUP by G.name;
+
+-- Q12. What is the total stock quantity held in each genre?
+SELECT G.name ,SUM(B.stock_quantity) AS TotalStock
+FROM books B
+INNER JOIN genres G on B.genre_id = G.genre_id
+GROUP by G.name;
+
+-- Q13. List only the genres that contain more than 3 books.
+SELECT G.name, COUNT(G.name) AS Count
+From books B
+INNER JOIN genres G ON B.genre_id = G.genre_id
+GROUP by G.name 
+HAVING Count > 3;
+
+-- Q14. For each order status (Completed, Shipped, etc.), count how many orders have it.
+SELECT O.status, COUNT(O.status) AS StatusCount
+FROM orders O
+GROUP by O.status
+
+
+
 
