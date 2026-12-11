@@ -145,10 +145,9 @@ WHERE O.customer_id is NULL;
 SELECT B.title, COUNT(R.review_id) AS ReviewCount
 FROM books B
 INNER JOIN reviews R ON B.book_id = R.book_id
-GROUP by B.title
-ORDER by ReviewCount DESC;
-
---       
+GROUP by B.book_id,B.title
+ORDER by ReviewCount DESC
+LIMIT 1;
 
 
 
