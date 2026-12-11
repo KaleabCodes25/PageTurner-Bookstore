@@ -116,7 +116,39 @@ GROUP by FullName;
 SELECT B.title, ROUND(AVG(R.rating),1) AS Average
 FROM reviews R
 INNER JOIN books B ON R.book_id = B.book_id
+GROUP by B.title;
+
+-- Tier 4 — Subqueries & Nested Questions
+-- Q22. Find all books priced above the average book prices
+SELECT B.title, B.price
+FROM books B
+WHERE B.price < (
+		SELECT AVG(price)
+        FROM books);
+        
+-- Q23. Find all books that have never been ordered (they appear in books but never in
+-- order_items).
+SELECT B.book_id, B.title, OD.order_item_id 
+FROM books B
+LEFT JOIN order_items OD ON B.book_id = OD.book_id
+WHERE B.book_id
+ NOT IN (SELECT book_id
+		FROM order_items);
+        
+-- Q24. Find all customers who have never placed an order.
+SELECT CONCAT(C.first_name ,' ', C.last_name) AS FullName 
+FROM customers C
+LEFT JOIN orders O ON C.customer_id = O.customer_id
+WHERE O.customer_id is NULL;
+
+-- Q25. Which book has the most total reviews? Show the title and the number of reviews.
+SELECT B.title, COUNT(R.review_id) AS ReviewCount
+FROM books B
+INNER JOIN reviews R ON B.book_id = R.book_id
 GROUP by B.title
+ORDER by ReviewCount DESC;
+
+--       
 
 
 
